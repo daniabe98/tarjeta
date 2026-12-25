@@ -17,6 +17,7 @@
        cuadrado del rol en modo oscuro sin cambiar el azul del botón ni de la foto. */
     --acento: var(--signal);
     --marca: var(--signal);
+    --marca-hover: #0038cc;
     --sobre-marca: var(--cream);
     --borde: #d4d4d4;
 
@@ -247,6 +248,70 @@ body {
     /* La flecha hereda el color del texto y el SVG lo usa como relleno
        gracias a currentColor. Así ambos cambian junto con el texto. */
     color: var(--sobre-marca);
+}
+
+/* Utilizo :focus-visible para identificar el enlace que tiene el foco
+   al navegar con el teclado. Elijo outline porque no ocupa espacio
+   ni desplaza los elementos cercanos. Con outline-offset separo
+   el indicador del borde del botón para facilitar su identificación,
+   especialmente en el enlace destacado, que ya tiene fondo azul. */
+.enlace:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+}
+
+/* Limito el efecto a dispositivos cuyo puntero principal permite hacer
+   hover. Así evito que el enlace se quede resaltado tras un toque en móvil. */
+@media (hover: hover) {
+    /* Cambio el color del borde sin elevar el botón. Así se distingue
+       el enlace bajo el puntero y el texto se mantiene en su sitio. */
+    .enlace:hover {
+        border-color: var(--acento);
+    }
+
+    /* Mantengo el comportamiento de los botones de mi portfolio al subrayar
+       el texto cuando paso el puntero. Así se distingue el enlace incluso
+       si cuesta apreciar el cambio de color. */
+    .enlace:hover .enlace-texto {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    /* El botón del portfolio ya es azul y el cambio de borde apenas se
+       apreciaría. Oscurezco también el fondo para que se note el efecto
+       y el texto crema siga siendo legible en ambos temas. */
+    .enlace--destacado:hover {
+        background-color: var(--marca-hover);
+        border-color: var(--marca-hover);
+    }
+}
+
+/* Solo activo las transiciones si el dispositivo admite hover y el usuario
+   no ha pedido reducir el movimiento. En modo reducido los colores cambian
+   al instante y la flecha se queda quieta. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Indico explícitamente las propiedades que quiero animar para
+       evitar transiciones inesperadas si modifico otros estilos del
+       enlace en el futuro. Mantengo la misma duración que la flecha
+       para que ambas animaciones estén sincronizadas. */
+    .enlace {
+        transition: background-color 0.15s ease-out,
+                    border-color 0.15s ease-out;
+    }
+
+    /* Defino la transición en el estado inicial para suavizar tanto la ida
+       como la vuelta. Con ease-out la flecha responde rápido al principio
+       y frena al acercarse a su destino. */
+    .enlace::after {
+        transition: transform 0.15s ease-out;
+    }
+
+    /* Sigo la dirección de la flecha sin mover el botón ni el texto.
+       En el eje X, 3px la desplazan a la derecha y en el eje Y,
+       -3px la desplazan hacia arriba. */
+    .enlace:hover::after {
+        transform: translate(3px, -3px);
+    }
 }
 
 /* El gap de .tarjeta separa el último enlace del borde superior del pie.
