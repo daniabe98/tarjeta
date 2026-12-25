@@ -176,3 +176,69 @@ body {
        líneas tengan un ancho parecido y la última no quede tan corta. */
     text-wrap: balance;
 }
+
+/* Uso Grid para colocar los enlaces en una columna y dejar la misma
+   distancia entre ellos sin añadir margen al último. */
+.enlaces-lista {
+    display: grid;
+    gap: 0.75rem;
+}
+
+/* Dentro de cada enlace uso Flexbox para colocar el icono junto al
+   texto y centrar ambos en vertical. */
+.enlace {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    /* Reservo al menos 48px de alto para facilitar la pulsación en móvil.
+       Con min-height el enlace puede crecer si el texto ocupa dos líneas. */
+    min-height: var(--altura-enlace);
+    padding: 0.75rem 1rem;
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-enlace);
+
+    /* Quito el subrayado porque el borde ya delimita la zona pulsable
+       y da a los enlaces aspecto de botón. */
+    color: var(--texto);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Con ::after añado la flecha al final de cada enlace sin repetirla en el HTML.
+   Como es decorativa, dejo vacío el texto alternativo que va después de la barra. */
+.enlace::after {
+    content: "↗" / "";
+
+    /* En Flexbox, el margen izquierdo automático ocupa el espacio libre
+       y empuja la flecha a la derecha sin separar el icono del texto. */
+    margin-left: auto;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+/* Con este modificador de SUIT CSS conservo los estilos de .enlace
+   y cambio solo los colores del portfolio. Los tokens semánticos indican
+   qué color uso para el fondo y cuál para el texto que va encima. */
+.enlace--destacado {
+    background-color: var(--marca);
+    border-color: var(--marca);
+
+    /* La flecha hereda el color del texto y el SVG lo usa como relleno
+       gracias a currentColor. Así ambos cambian junto con el texto. */
+    color: var(--sobre-marca);
+}
+
+/* El gap de .tarjeta separa el último enlace del borde superior del pie.
+   Con padding-top dejo espacio entre ese borde y el texto de autoría. */
+.pie {
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde);
+
+    /* Repito la tipografía del rol para mantener la coherencia visual.
+       El tamaño reducido y el tono secundario dan más protagonismo al perfil. */
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+}
