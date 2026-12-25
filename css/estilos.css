@@ -77,3 +77,102 @@ body {
     font-size: 1rem;
     line-height: 1.6;
 }
+
+/* min() elige el menor de los dos anchos. Así la tarjeta aprovecha
+   el espacio disponible en el móvil y deja de crecer al llegar a 26rem. */
+.tarjeta {
+    width: min(100%, var(--ancho-tarjeta));
+
+    /* Con tres valores de padding ajusto, en este orden, el espacio
+       superior, el de ambos lados y el inferior. */
+    padding: 2rem 1.5rem 1.25rem;
+
+    /* Grid coloca la cabecera, la navegación y el pie en filas.
+       Con gap dejo la misma separación entre ellas sin añadir márgenes. */
+    display: grid;
+    gap: 1.5rem;
+
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+
+    text-align: center;
+}
+
+.perfil-foto {
+    /* Al mostrar la foto como bloque, los márgenes laterales automáticos
+       reparten el espacio sobrante por igual. Debajo dejo 1rem hasta el nombre. */
+    display: block;
+    margin: 0 auto 1rem;
+
+    /* Con border-box, los 112px incluyen el borde de 4px a cada lado.
+       Quedan 104px de ancho y de alto para la imagen. */
+    width: 112px;
+    height: 112px;
+
+    /* Como el ancho y el alto son iguales, al redondear las esquinas
+       al 50% consigo que la foto se vea circular. */
+    border-radius: 50%;
+    border: 4px solid var(--marca);
+
+    /* Si cambio el retrato por uno rectangular, cover recorta lo que
+       sobresale para llenar el espacio sin deformar la imagen. */
+    object-fit: cover;
+}
+
+.perfil-nombre {
+    font-family: var(--font-display);
+
+    /* Con clamp() fijo un mínimo de 1.6rem, un tamaño preferido de 6vw
+       y un máximo de 2rem. Como 1vw equivale al 1% del ancho de la ventana,
+       el nombre crece con ella mientras se mantenga entre esos límites. */
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+
+    /* Uso em para acercar las letras en proporción al tamaño del nombre.
+       Así mantengo el mismo efecto cuando cambia el tamaño de la fuente. */
+    letter-spacing: -0.05em;
+}
+
+/* Aplico el azul solo al punto final para conservar la marca del portfolio. */
+.perfil-nombre span {
+    color: var(--marca);
+}
+
+/* Con text-transform muestro el rol en mayúsculas como en el portfolio
+   y conservo la escritura original en el HTML. */
+.perfil-rol {
+    margin: 0.75rem 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* El cuadrado azul es decorativo, así que lo dibujo con ::before
+   sin añadir otro elemento al HTML. La cadena vacía en content genera
+   el pseudoelemento sin insertar texto. */
+.perfil-rol::before {
+    content: "";
+
+    /* Con inline-block puedo darle ancho y alto al cuadrado y mantenerlo
+       en la misma línea que el texto del rol. */
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.5rem;
+    background-color: var(--marca);
+}
+
+/* Uso un tono secundario y una letra algo más pequeña que la del nombre
+   para que se distinga de un vistazo quién soy y qué hago. */
+.perfil-bio {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    /* Con balance el navegador ajusta los saltos de línea para que las
+       líneas tengan un ancho parecido y la última no quede tan corta. */
+    text-wrap: balance;
+}
