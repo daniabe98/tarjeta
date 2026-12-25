@@ -2,7 +2,7 @@
 
 Este archivo recoge los cambios más relevantes de la tarjeta digital. El formato sigue las recomendaciones de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## Sin publicar
+## [1.0.0] - 2026-12-25
 
 ### Añadido
 
