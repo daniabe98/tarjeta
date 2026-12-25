@@ -140,7 +140,10 @@ body {
     object-fit: cover;
 }
 
-.perfil-nombre {
+/* Agrupo los selectores para que los cambios de tipografía se reflejen
+   en la tarjeta de presentación y en la página de error. */
+.perfil-nombre,
+.error-titulo {
     font-family: var(--font-display);
 
     /* Con clamp() fijo un mínimo de 1.6rem, un tamaño preferido de 6vw
@@ -156,7 +159,8 @@ body {
 }
 
 /* Aplico el azul solo al punto final para conservar la marca del portfolio. */
-.perfil-nombre span {
+.perfil-nombre span,
+.error-titulo span {
     color: var(--acento);
 }
 
@@ -164,6 +168,10 @@ body {
    y conservo la escritura original en el HTML. */
 .perfil-rol {
     margin: 0.75rem 0 1rem;
+}
+
+.perfil-rol,
+.error-codigo {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -173,7 +181,8 @@ body {
 /* El cuadrado azul es decorativo, así que lo dibujo con ::before
    sin añadir otro elemento al HTML. La cadena vacía en content genera
    el pseudoelemento sin insertar texto. */
-.perfil-rol::before {
+.perfil-rol::before,
+.error-codigo::before {
     content: "";
 
     /* Con inline-block puedo darle ancho y alto al cuadrado y mantenerlo
@@ -187,13 +196,29 @@ body {
 
 /* Uso un tono secundario y una letra algo más pequeña que la del nombre
    para que se distinga de un vistazo quién soy y qué hago. */
-.perfil-bio {
+.perfil-bio,
+.error-mensaje {
     color: var(--texto-secundario);
     font-size: 0.95rem;
     line-height: 1.6;
 
     /* Con balance el navegador ajusta los saltos de línea para que las
        líneas tengan un ancho parecido y la última no quede tan corta. */
+    text-wrap: balance;
+}
+
+/* Como la 404 no tiene pie de autoría, igualo el espacio superior
+   e inferior para centrar el contenido dentro de la tarjeta. */
+.error {
+    padding-block: 2rem;
+}
+
+.error-codigo {
+    margin-bottom: 0.75rem;
+}
+
+/* Equilibro las líneas del título cuando no cabe en una sola. */
+.error-titulo {
     text-wrap: balance;
 }
 
@@ -236,6 +261,18 @@ body {
     margin-left: auto;
     font-size: 1.25rem;
     line-height: 1;
+}
+
+/* Reutilizo el pseudoelemento de los enlaces y lo coloco antes del texto
+   con order. Quito el margen automático para centrar la flecha y el texto juntos. */
+.enlace--volver {
+    justify-content: center;
+}
+
+.enlace--volver::after {
+    content: "←" / "";
+    order: -1;
+    margin-left: 0;
 }
 
 /* Con este modificador de SUIT CSS conservo los estilos de .enlace
@@ -311,6 +348,12 @@ body {
        -3px la desplazan hacia arriba. */
     .enlace:hover::after {
         transform: translate(3px, -3px);
+    }
+
+    /* Mantengo la transición del portfolio y adapto el desplazamiento
+       a la dirección de la flecha de regreso. */
+    .enlace--volver:hover::after {
+        transform: translateX(-3px);
     }
 }
 
