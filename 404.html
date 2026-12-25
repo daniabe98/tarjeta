@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <!-- Uso UTF-8 para que se lean correctamente las tildes del mensaje. -->
+        <meta charset="UTF-8" />
+
+        <!-- Ajusto el ancho al dispositivo para conservar el diseño de la tarjeta en móvil. -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Página no encontrada · Error 404 | Daniel Abellán</title>
+
+        <!-- GitHub Pages puede mostrar esta página desde una ruta como /tarjeta/a/b.
+             Por eso parto de /tarjeta/ para que el navegador encuentre el favicon
+             y los estilos, independientemente de la dirección que haya fallado. -->
+        <link rel="icon" type="image/svg+xml" href="/tarjeta/img/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..500&amp;family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@600..700&amp;display=swap" />
+        <link rel="stylesheet" href="/tarjeta/css/estilos.css" />
+    </head>
+
+    <body>
+        <!-- Reutilizo la tarjeta para mantener el mismo diseño en modo claro y oscuro.
+             Con la notación SUIT CSS agrupo bajo error las partes propias de esta página. -->
+        <main class="tarjeta error">
+            <!-- Dejo el código como etiqueta y uso el h1 para explicar qué ha pasado
+                 incluso a quien desconozca el significado de un error 404. -->
+            <header>
+                <p class="error-codigo">Error 404</p>
+                <h1 class="error-titulo">Página no encontrada<span aria-hidden="true">.</span></h1>
+            </header>
+
+            <p class="error-mensaje">Algo ha fallado en esta ruta. Por suerte, conocemos el camino de vuelta.</p>
+
+            <!-- Enlazo directamente a la tarjeta para que se pueda llegar a ella
+                 incluso si se ha abierto el enlace incorrecto en una pestaña nueva. -->
+            <a class="enlace enlace--destacado enlace--volver" href="/tarjeta/">
+                <span class="enlace-texto">Volver a mi tarjeta</span>
+            </a>
+        </main>
+    </body>
+</html>

@@ -1,9 +1,66 @@
 <!doctype html>
 <html lang="es">
     <head>
+        <!-- Indico al navegador que lea el documento en UTF-8 para que se vean
+             correctamente las tildes de mi nombre y símbolos como el punto medio. -->
         <meta charset="UTF-8" />
+
+        <!-- Ajusto el ancho de la página al del dispositivo y la escala inicial
+             al 100 % para que el diseño se adapte a la pantalla desde el inicio. -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Daniel Abellán | Desarrollador Backend · DevOps</title>
+
+        <!-- Incluyo una descripción breve de mi perfil profesional y del
+             contenido de la tarjeta para que los motores de búsqueda puedan
+             mostrar información relevante antes de acceder a la página. -->
+        <meta
+            name="description"
+            content="Tarjeta digital de Daniel Abellán, desarrollador backend con PHP. Descubre mi portfolio, mis proyectos y mis canales de contacto."
+        />
+
+        <!-- Uso Open Graph para indicar a las redes sociales y aplicaciones de
+             mensajería cómo presentar la tarjeta cuando comparto su enlace. -->
+
+        <!-- Identifico la tarjeta como sitio web mediante el tipo website. -->
+        <meta property="og:type" content="website" />
+
+        <!-- Uso mi nombre y mi perfil profesional como título de la vista previa. -->
+        <meta property="og:title"
+              content="Daniel Abellán | Desarrollador Backend · DevOps" />
+
+        <!-- Resumo qué se puede encontrar en la tarjeta sin repetir el título. -->
+        <meta property="og:description"
+              content="Mi portfolio, proyectos y canales de contacto en un único espacio." />
+
+        <!-- Indico qué imagen acompaña al enlace. Uso la URL absoluta para que
+             las plataformas puedan localizarla directamente en GitHub Pages. -->
+        <meta property="og:image"
+              content="https://daniabe98.github.io/tarjeta/img/og.png" />
+
+        <!-- Especifico el ancho en píxeles para que se conozca antes de descargar la imagen. -->
+        <meta property="og:image:width" content="1200" />
+
+        <!-- La altura en píxeles permite calcular la proporción junto con el ancho. -->
+        <meta property="og:image:height" content="630" />
+
+        <!-- Describo la imagen para quienes accedan a la vista previa mediante
+             un lector de pantalla en plataformas que admitan este texto alternativo. -->
+        <meta property="og:image:alt"
+              content="Retrato de Daniel Abellán junto a su nombre y su perfil profesional de desarrollador backend y DevOps." />
+
+        <!-- Uso la URL pública de la tarjeta como dirección canónica para identificar
+             la misma página aunque se comparta con distintos parámetros. -->
+        <meta property="og:url" content="https://daniabe98.github.io/tarjeta/" />
+
+        <!-- En X solicito una vista previa con imagen grande para dar más espacio
+             al diseño de la tarjeta cuando se comparte el enlace. -->
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <!-- Utilizo un favicon en formato SVG para identificar mi tarjeta
+             en la pestaña del navegador y mantener la nitidez del icono
+             independientemente de su tamaño. -->
+        <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..500&amp;family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@600..700&amp;display=swap" />
