@@ -1,0 +1,79 @@
+/* :root selecciona el elemento html. Defino aquí las variables para que
+   los elementos de la tarjeta las hereden y puedan usarlas con var(). */
+:root {
+    /* Los tokens primitivos guardan los tres colores de mi portfolio. */
+    --carbon: #101010;
+    --cream: #f4f1e8;
+    --signal: #0047ff;
+
+    /* Los tokens semánticos indican dónde uso cada color. Por ejemplo,
+       al cambiar --fondo para el modo oscuro puedo conservar la paleta
+       original y las reglas que usan var(--fondo). */
+    --fondo: var(--cream);
+    --tarjeta: #ffffff;
+    --texto: var(--carbon);
+    --texto-secundario: #525252;
+    --marca: var(--signal);
+    --sobre-marca: var(--cream);
+    --borde: #d4d4d4;
+
+    /* Elijo una fuente para el nombre, otra para el texto y otra para
+       las etiquetas. Si la primera no está disponible, el navegador
+       prueba las siguientes de la lista en orden. */
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-text: "Geist", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* Agrupo las medidas para ajustar la tarjeta y sus enlaces desde aquí.
+       Expreso el ancho en rem para que se adapte al tamaño de letra de html. */
+    --radio-tarjeta: 16px;
+    --radio-enlace: 4px;
+    --ancho-tarjeta: 26rem;
+    --altura-enlace: 48px;
+}
+
+/* Con border-box, el relleno y el borde quedan dentro del ancho y el alto
+   que defino. Incluyo ::before y ::after porque el selector universal
+   por sí solo no selecciona los pseudoelementos. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Quito los márgenes que el navegador añade a estos elementos para
+   controlar la separación entre las distintas partes de la tarjeta. */
+body,
+h1,
+p,
+ul {
+    margin: 0;
+}
+
+/* Elimino la sangría y las viñetas para alinear los enlaces con el
+   resto del contenido sin cambiar la estructura de la lista en el HTML. */
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+/* Con 100dvh aprovecho la altura visible de la pantalla incluso cuando
+   aparecen o desaparecen las barras del navegador móvil. Uso min-height
+   en lugar de height para que el body pueda crecer si la tarjeta necesita
+   más espacio. */
+body {
+    min-height: 100dvh;
+
+    /* La tarjeta es el único elemento de la cuadrícula. Con place-items
+       la centro en ambos ejes y con el padding la separo de los bordes. */
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+
+    background-color: var(--fondo);
+    color: var(--texto);
+
+    font-family: var(--font-text);
+    font-size: 1rem;
+    line-height: 1.6;
+}
