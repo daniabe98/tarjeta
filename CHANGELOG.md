@@ -2,6 +2,12 @@
 
 Este archivo recoge los cambios más relevantes de la tarjeta digital. El formato sigue las recomendaciones de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.1.0] - 2026-12-30
+
+### Añadido
+
+- Acceso «Mi CV» debajo de «Mi portfolio» para consultar el [currículum web](https://daniabe98.github.io/cv/) y descargarlo en PDF ([daniabe98/cv#8](https://github.com/daniabe98/cv/issues/8)).
+
 ## [1.0.0] - 2026-12-25
 
 ### Añadido
